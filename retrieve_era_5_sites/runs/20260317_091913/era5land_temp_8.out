@@ -1,0 +1,62 @@
+# packages in environment at /home/tbellagio/miniforge3/envs/climate_download:
+#
+# Name                    Version                   Build  Channel
+cdsapi                    0.7.6              pyhd8ed1ab_0    conda-forge
+python 3.9.19 | packaged by conda-forge | (main, Mar 20 2024, 12:50:21) 
+[GCC 12.3.0]
+cdsapi unknown
+2026-03-17 09:19:19,994 INFO [2025-12-11T00:00:00] Please note that a dedicated catalogue entry for this dataset, post-processed and stored in Analysis Ready Cloud Optimized (ARCO) format (Zarr), is available for optimised time-series retrievals (i.e. for retrieving data from selected variables for a single point over an extended period of time in an efficient way). You can discover it [here](https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land-timeseries?tab=overview)
+2026-03-17 09:19:19,994 INFO Request ID is 4b48c281-a14b-4590-a930-0f3cc43839ed
+2026-03-17 09:19:20,189 INFO status has been updated to accepted
+2026-03-17 09:29:43,288 INFO status has been updated to successful
+e1677bc9c9e95b1a7968b058c2cf6693.zip:   0%|          | 0.00/74.6k [00:00<?, ?B/s]e1677bc9c9e95b1a7968b058c2cf6693.zip: 100%|██████████| 74.6k/74.6k [00:00<00:00, 94.1kB/s]                                                                                          2026-03-17 09:29:45,408 INFO [2025-12-11T00:00:00] Please note that a dedicated catalogue entry for this dataset, post-processed and stored in Analysis Ready Cloud Optimized (ARCO) format (Zarr), is available for optimised time-series retrievals (i.e. for retrieving data from selected variables for a single point over an extended period of time in an efficient way). You can discover it [here](https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land-timeseries?tab=overview)
+2026-03-17 09:29:45,408 INFO Request ID is a1813d0a-06cb-4fc8-a6f5-a9f177d829e6
+2026-03-17 09:29:45,609 INFO status has been updated to accepted
+2026-03-17 09:40:08,210 INFO status has been updated to running
+2026-03-17 09:42:08,874 INFO status has been updated to successful
+c96959c1355ac037f96cad24b2831728.zip:   0%|          | 0.00/72.9k [00:00<?, ?B/s]c96959c1355ac037f96cad24b2831728.zip: 100%|██████████| 72.9k/72.9k [00:00<00:00, 86.6kB/s]                                                                                          2026-03-17 09:42:11,596 INFO [2025-12-11T00:00:00] Please note that a dedicated catalogue entry for this dataset, post-processed and stored in Analysis Ready Cloud Optimized (ARCO) format (Zarr), is available for optimised time-series retrievals (i.e. for retrieving data from selected variables for a single point over an extended period of time in an efficient way). You can discover it [here](https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land-timeseries?tab=overview)
+2026-03-17 09:42:11,596 INFO Request ID is 5b6b9a36-8abc-4d91-8b8a-f3abbd83e88a
+2026-03-17 09:42:11,765 INFO status has been updated to accepted
+2026-03-17 09:52:34,646 INFO status has been updated to running
+2026-03-17 09:54:35,269 INFO status has been updated to successful
+3c83cdb45adb5498d376b6ab4a422f15.zip:   0%|          | 0.00/74.6k [00:00<?, ?B/s]3c83cdb45adb5498d376b6ab4a422f15.zip: 100%|██████████| 74.6k/74.6k [00:00<00:00, 91.1kB/s]                                                                                          2026-03-17 09:54:37,421 INFO [2025-12-11T00:00:00] Please note that a dedicated catalogue entry for this dataset, post-processed and stored in Analysis Ready Cloud Optimized (ARCO) format (Zarr), is available for optimised time-series retrievals (i.e. for retrieving data from selected variables for a single point over an extended period of time in an efficient way). You can discover it [here](https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land-timeseries?tab=overview)
+2026-03-17 09:54:37,422 INFO Request ID is ba1fc12d-c53a-4b44-9632-9f024895c5d1
+2026-03-17 09:54:37,637 INFO status has been updated to accepted
+2026-03-17 10:05:01,006 INFO status has been updated to running
+2026-03-17 10:07:01,802 INFO status has been updated to successful
+d4e8bc63e6e20e72e112a34a7ca6987d.zip:   0%|          | 0.00/74.1k [00:00<?, ?B/s]d4e8bc63e6e20e72e112a34a7ca6987d.zip: 100%|██████████| 74.1k/74.1k [00:00<00:00, 91.5kB/s]                                                                                          2026-03-17 10:07:03,953 INFO [2025-12-11T00:00:00] Please note that a dedicated catalogue entry for this dataset, post-processed and stored in Analysis Ready Cloud Optimized (ARCO) format (Zarr), is available for optimised time-series retrievals (i.e. for retrieving data from selected variables for a single point over an extended period of time in an efficient way). You can discover it [here](https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land-timeseries?tab=overview)
+2026-03-17 10:07:03,954 INFO Request ID is c36e2c56-b08c-455e-b0c1-2cd57c3ff813
+2026-03-17 10:07:04,138 INFO status has been updated to accepted
+2026-03-17 10:25:30,884 INFO status has been updated to successful
+80df299812d45d7b041f1d52f8b93705.zip:   0%|          | 0.00/74.6k [00:00<?, ?B/s]80df299812d45d7b041f1d52f8b93705.zip: 100%|██████████| 74.6k/74.6k [00:00<00:00, 84.7kB/s]                                                                                          2026-03-17 10:25:33,365 INFO [2025-12-11T00:00:00] Please note that a dedicated catalogue entry for this dataset, post-processed and stored in Analysis Ready Cloud Optimized (ARCO) format (Zarr), is available for optimised time-series retrievals (i.e. for retrieving data from selected variables for a single point over an extended period of time in an efficient way). You can discover it [here](https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land-timeseries?tab=overview)
+2026-03-17 10:25:33,365 INFO Request ID is c83a40e0-26d0-4883-b6fd-86c8f989e949
+2026-03-17 10:25:33,547 INFO status has been updated to accepted
+2026-03-17 10:35:56,413 INFO status has been updated to successful
+40dd60c17dd0080e4d3294d759a3fc6e.zip:   0%|          | 0.00/74.1k [00:00<?, ?B/s]40dd60c17dd0080e4d3294d759a3fc6e.zip: 100%|██████████| 74.1k/74.1k [00:00<00:00, 88.0kB/s]                                                                                          2026-03-17 10:35:58,640 INFO [2025-12-11T00:00:00] Please note that a dedicated catalogue entry for this dataset, post-processed and stored in Analysis Ready Cloud Optimized (ARCO) format (Zarr), is available for optimised time-series retrievals (i.e. for retrieving data from selected variables for a single point over an extended period of time in an efficient way). You can discover it [here](https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land-timeseries?tab=overview)
+2026-03-17 10:35:58,640 INFO Request ID is 526067ca-0140-4af2-ad41-484ade063d67
+2026-03-17 10:35:58,833 INFO status has been updated to accepted
+2026-03-17 10:48:23,222 INFO status has been updated to running
+2026-03-17 10:50:24,009 INFO status has been updated to successful
+defcd1ff40299d5ba5eaae43ee92ddcd.zip:   0%|          | 0.00/74.6k [00:00<?, ?B/s]defcd1ff40299d5ba5eaae43ee92ddcd.zip: 100%|██████████| 74.6k/74.6k [00:00<00:00, 82.9kB/s]                                                                                          2026-03-17 10:50:26,552 INFO [2025-12-11T00:00:00] Please note that a dedicated catalogue entry for this dataset, post-processed and stored in Analysis Ready Cloud Optimized (ARCO) format (Zarr), is available for optimised time-series retrievals (i.e. for retrieving data from selected variables for a single point over an extended period of time in an efficient way). You can discover it [here](https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land-timeseries?tab=overview)
+2026-03-17 10:50:26,553 INFO Request ID is 0d76a71e-201c-4d99-b093-b97af6b2084d
+2026-03-17 10:50:26,739 INFO status has been updated to accepted
+2026-03-17 11:02:51,210 INFO status has been updated to successful
+292f6ea8ba1873d84e003c24a91ae144.zip:   0%|          | 0.00/74.6k [00:00<?, ?B/s]292f6ea8ba1873d84e003c24a91ae144.zip: 100%|██████████| 74.6k/74.6k [00:00<00:00, 87.2kB/s]                                                                                          2026-03-17 11:02:53,537 INFO [2025-12-11T00:00:00] Please note that a dedicated catalogue entry for this dataset, post-processed and stored in Analysis Ready Cloud Optimized (ARCO) format (Zarr), is available for optimised time-series retrievals (i.e. for retrieving data from selected variables for a single point over an extended period of time in an efficient way). You can discover it [here](https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land-timeseries?tab=overview)
+2026-03-17 11:02:53,538 INFO Request ID is 67f8e11a-9d30-429c-b692-957019153ce1
+2026-03-17 11:02:53,802 INFO status has been updated to accepted
+2026-03-17 11:17:19,033 INFO status has been updated to running
+2026-03-17 11:19:19,748 INFO status has been updated to successful
+3c9889af715d4798b455da1883aa6a2d.zip:   0%|          | 0.00/74.1k [00:00<?, ?B/s]3c9889af715d4798b455da1883aa6a2d.zip: 100%|██████████| 74.1k/74.1k [00:00<00:00, 92.3kB/s]                                                                                          2026-03-17 11:19:22,022 INFO [2025-12-11T00:00:00] Please note that a dedicated catalogue entry for this dataset, post-processed and stored in Analysis Ready Cloud Optimized (ARCO) format (Zarr), is available for optimised time-series retrievals (i.e. for retrieving data from selected variables for a single point over an extended period of time in an efficient way). You can discover it [here](https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land-timeseries?tab=overview)
+2026-03-17 11:19:22,022 INFO Request ID is 5c2aa10a-3d4a-4a41-88a2-ad2437573aba
+2026-03-17 11:19:22,320 INFO status has been updated to accepted
+2026-03-17 11:33:46,651 INFO status has been updated to successful
+22bb4620e841bb826061088de549a402.zip:   0%|          | 0.00/74.6k [00:00<?, ?B/s]22bb4620e841bb826061088de549a402.zip: 100%|██████████| 74.6k/74.6k [00:00<00:00, 85.8kB/s]                                                                                          2026-03-17 11:33:49,116 INFO [2025-12-11T00:00:00] Please note that a dedicated catalogue entry for this dataset, post-processed and stored in Analysis Ready Cloud Optimized (ARCO) format (Zarr), is available for optimised time-series retrievals (i.e. for retrieving data from selected variables for a single point over an extended period of time in an efficient way). You can discover it [here](https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land-timeseries?tab=overview)
+2026-03-17 11:33:49,116 INFO Request ID is 65301b9b-ca9c-463b-bcf2-cb610f8b7862
+2026-03-17 11:33:49,294 INFO status has been updated to accepted
+2026-03-17 11:48:13,348 INFO status has been updated to running
+2026-03-17 11:50:14,138 INFO status has been updated to successful
+cc46a6900f5a2694291ad6401dc6a38e.zip:   0%|          | 0.00/74.1k [00:00<?, ?B/s]cc46a6900f5a2694291ad6401dc6a38e.zip: 100%|██████████| 74.1k/74.1k [00:00<00:00, 88.3kB/s]                                                                                          2026-03-17 11:50:16,380 INFO [2025-12-11T00:00:00] Please note that a dedicated catalogue entry for this dataset, post-processed and stored in Analysis Ready Cloud Optimized (ARCO) format (Zarr), is available for optimised time-series retrievals (i.e. for retrieving data from selected variables for a single point over an extended period of time in an efficient way). You can discover it [here](https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land-timeseries?tab=overview)
+2026-03-17 11:50:16,380 INFO Request ID is 87988b1f-2035-4d69-8ef9-6d86d517f1ef
+2026-03-17 11:50:16,555 INFO status has been updated to accepted
+2026-03-17 12:00:41,429 INFO status has been updated to successful
+a8e511fc75f866d601af54310d0bed78.zip:   0%|          | 0.00/74.6k [00:00<?, ?B/s]a8e511fc75f866d601af54310d0bed78.zip: 100%|██████████| 74.6k/74.6k [00:00<00:00, 93.0kB/s]                                                                                          

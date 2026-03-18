@@ -1,0 +1,26 @@
+# packages in environment at /home/tbellagio/miniforge3/envs/climate_download:
+#
+# Name                    Version                   Build  Channel
+cdsapi                    0.7.6              pyhd8ed1ab_0    conda-forge
+python 3.9.19 | packaged by conda-forge | (main, Mar 20 2024, 12:50:21) 
+[GCC 12.3.0]
+cdsapi unknown
+2026-03-17 21:29:21,346 INFO [2025-12-11T00:00:00] Please note that a dedicated catalogue entry for this dataset, post-processed and stored in Analysis Ready Cloud Optimized (ARCO) format (Zarr), is available for optimised time-series retrievals (i.e. for retrieving data from selected variables for a single point over an extended period of time in an efficient way). You can discover it [here](https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land-timeseries?tab=overview)
+2026-03-17 21:29:21,346 INFO Request ID is 23bff338-eca2-4448-a1a9-ccd73d243398
+2026-03-17 21:29:21,770 INFO status has been updated to accepted
+2026-03-17 21:53:49,216 INFO status has been updated to successful
+710781a65bc578879203f5800bbd3ad7.zip:   0%|          | 0.00/74.6k [00:00<?, ?B/s]710781a65bc578879203f5800bbd3ad7.zip: 100%|██████████| 74.6k/74.6k [00:00<00:00, 94.3kB/s]                                                                                          2026-03-17 21:53:51,556 INFO [2025-12-11T00:00:00] Please note that a dedicated catalogue entry for this dataset, post-processed and stored in Analysis Ready Cloud Optimized (ARCO) format (Zarr), is available for optimised time-series retrievals (i.e. for retrieving data from selected variables for a single point over an extended period of time in an efficient way). You can discover it [here](https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land-timeseries?tab=overview)
+2026-03-17 21:53:51,557 INFO Request ID is 0dd220fb-9f3c-4aa0-9a30-accae8681b7e
+2026-03-17 21:53:51,763 INFO status has been updated to accepted
+2026-03-17 23:22:51,860 INFO status has been updated to running
+2026-03-17 23:24:52,646 INFO status has been updated to successful
+7e441a66a336b72d306bcb6afa1c5b52.zip:   0%|          | 0.00/72.9k [00:00<?, ?B/s]7e441a66a336b72d306bcb6afa1c5b52.zip: 100%|██████████| 72.9k/72.9k [00:00<00:00, 90.1kB/s]                                                                                          2026-03-17 23:24:54,970 INFO [2025-12-11T00:00:00] Please note that a dedicated catalogue entry for this dataset, post-processed and stored in Analysis Ready Cloud Optimized (ARCO) format (Zarr), is available for optimised time-series retrievals (i.e. for retrieving data from selected variables for a single point over an extended period of time in an efficient way). You can discover it [here](https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land-timeseries?tab=overview)
+2026-03-17 23:24:54,970 INFO Request ID is 5791dc8c-1c7a-4a4c-a20c-203b5016af1b
+2026-03-17 23:24:55,159 INFO status has been updated to accepted
+Recovering from HTTP error [500 Internal Server Error], attempt 1 of 500
+Retrying in 120 seconds
+2026-03-18 03:33:06,579 INFO status has been updated to running
+2026-03-18 03:35:07,373 INFO status has been updated to successful
+c10683fa61a6c451e49f6d72ced4376f.zip:   0%|          | 0.00/74.6k [00:00<?, ?B/s]c10683fa61a6c451e49f6d72ced4376f.zip: 100%|██████████| 74.6k/74.6k [00:00<00:00, 95.2kB/s]                                                                                          2026-03-18 03:35:09,678 INFO [2025-12-11T00:00:00] Please note that a dedicated catalogue entry for this dataset, post-processed and stored in Analysis Ready Cloud Optimized (ARCO) format (Zarr), is available for optimised time-series retrievals (i.e. for retrieving data from selected variables for a single point over an extended period of time in an efficient way). You can discover it [here](https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land-timeseries?tab=overview)
+2026-03-18 03:35:09,679 INFO Request ID is 6a9c8f70-8082-4251-89ad-649f0ea220ad
+2026-03-18 03:35:09,907 INFO status has been updated to accepted

@@ -1,0 +1,27 @@
+# packages in environment at /home/tbellagio/miniforge3/envs/climate_download:
+#
+# Name                    Version                   Build  Channel
+cdsapi                    0.7.6              pyhd8ed1ab_0    conda-forge
+python 3.9.19 | packaged by conda-forge | (main, Mar 20 2024, 12:50:21) 
+[GCC 12.3.0]
+cdsapi unknown
+2026-03-17 21:29:21,055 INFO [2025-12-11T00:00:00] Please note that a dedicated catalogue entry for this dataset, post-processed and stored in Analysis Ready Cloud Optimized (ARCO) format (Zarr), is available for optimised time-series retrievals (i.e. for retrieving data from selected variables for a single point over an extended period of time in an efficient way). You can discover it [here](https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land-timeseries?tab=overview)
+2026-03-17 21:29:21,056 INFO Request ID is 41deeb7d-00c0-455f-8af3-8d2f2fa53b57
+2026-03-17 21:29:21,367 INFO status has been updated to accepted
+2026-03-17 21:47:51,586 INFO status has been updated to running
+2026-03-17 21:49:52,195 INFO status has been updated to successful
+4b5fd1d47227e9581fead58afcb4bc60.zip:   0%|          | 0.00/74.6k [00:00<?, ?B/s]4b5fd1d47227e9581fead58afcb4bc60.zip: 100%|██████████| 74.6k/74.6k [00:00<00:00, 92.9kB/s]                                                                                          2026-03-17 21:49:54,274 INFO [2025-12-11T00:00:00] Please note that a dedicated catalogue entry for this dataset, post-processed and stored in Analysis Ready Cloud Optimized (ARCO) format (Zarr), is available for optimised time-series retrievals (i.e. for retrieving data from selected variables for a single point over an extended period of time in an efficient way). You can discover it [here](https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land-timeseries?tab=overview)
+2026-03-17 21:49:54,274 INFO Request ID is db9c3563-31f9-43df-8a88-8678124a3f1a
+2026-03-17 21:49:54,441 INFO status has been updated to accepted
+2026-03-17 23:08:41,406 INFO status has been updated to running
+2026-03-17 23:10:42,043 INFO status has been updated to successful
+8952d72c1f8cdff86f344ab8b4bd3f99.zip:   0%|          | 0.00/72.9k [00:00<?, ?B/s]8952d72c1f8cdff86f344ab8b4bd3f99.zip: 100%|██████████| 72.9k/72.9k [00:00<00:00, 91.3kB/s]                                                                                          2026-03-17 23:10:44,648 INFO [2025-12-11T00:00:00] Please note that a dedicated catalogue entry for this dataset, post-processed and stored in Analysis Ready Cloud Optimized (ARCO) format (Zarr), is available for optimised time-series retrievals (i.e. for retrieving data from selected variables for a single point over an extended period of time in an efficient way). You can discover it [here](https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land-timeseries?tab=overview)
+2026-03-17 23:10:44,648 INFO Request ID is 599f0790-8d41-4cab-800d-520de294cdb2
+2026-03-17 23:10:44,833 INFO status has been updated to accepted
+Recovering from connection error [('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))], attempt 1 of 500
+Retrying in 120 seconds
+2026-03-18 03:19:28,761 INFO status has been updated to running
+2026-03-18 03:23:30,462 INFO status has been updated to successful
+ea9121c23166aa4b9659d7cffb4a6eca.zip:   0%|          | 0.00/74.6k [00:00<?, ?B/s]ea9121c23166aa4b9659d7cffb4a6eca.zip: 100%|██████████| 74.6k/74.6k [00:00<00:00, 90.9kB/s]                                                                                          2026-03-18 03:23:32,973 INFO [2025-12-11T00:00:00] Please note that a dedicated catalogue entry for this dataset, post-processed and stored in Analysis Ready Cloud Optimized (ARCO) format (Zarr), is available for optimised time-series retrievals (i.e. for retrieving data from selected variables for a single point over an extended period of time in an efficient way). You can discover it [here](https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land-timeseries?tab=overview)
+2026-03-18 03:23:32,973 INFO Request ID is cda531f2-d463-4001-8838-13712e6193ed
+2026-03-18 03:23:33,143 INFO status has been updated to accepted

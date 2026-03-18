@@ -1,0 +1,26 @@
+# packages in environment at /home/tbellagio/miniforge3/envs/climate_download:
+#
+# Name                    Version                   Build  Channel
+cdsapi                    0.7.6              pyhd8ed1ab_0    conda-forge
+python 3.9.19 | packaged by conda-forge | (main, Mar 20 2024, 12:50:21) 
+[GCC 12.3.0]
+cdsapi unknown
+2026-03-17 21:29:21,042 INFO [2025-12-11T00:00:00] Please note that a dedicated catalogue entry for this dataset, post-processed and stored in Analysis Ready Cloud Optimized (ARCO) format (Zarr), is available for optimised time-series retrievals (i.e. for retrieving data from selected variables for a single point over an extended period of time in an efficient way). You can discover it [here](https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land-timeseries?tab=overview)
+2026-03-17 21:29:21,042 INFO Request ID is 6275b810-e59a-4c1a-b29a-4f39ccf3148b
+2026-03-17 21:29:21,350 INFO status has been updated to accepted
+2026-03-17 21:45:45,985 INFO status has been updated to running
+2026-03-17 21:47:46,599 INFO status has been updated to successful
+30696626253f4ee02d25bc7a8154d129.zip:   0%|          | 0.00/74.6k [00:00<?, ?B/s]30696626253f4ee02d25bc7a8154d129.zip: 100%|██████████| 74.6k/74.6k [00:00<00:00, 90.4kB/s]                                                                                          2026-03-17 21:47:48,973 INFO [2025-12-11T00:00:00] Please note that a dedicated catalogue entry for this dataset, post-processed and stored in Analysis Ready Cloud Optimized (ARCO) format (Zarr), is available for optimised time-series retrievals (i.e. for retrieving data from selected variables for a single point over an extended period of time in an efficient way). You can discover it [here](https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land-timeseries?tab=overview)
+2026-03-17 21:47:48,973 INFO Request ID is b5ba38d3-48dd-4f4b-9795-fde0167a42a0
+2026-03-17 21:47:49,139 INFO status has been updated to accepted
+2026-03-17 23:04:39,332 INFO status has been updated to running
+2026-03-17 23:06:39,949 INFO status has been updated to successful
+fb68d9f40144a9088ffa2cc234e1d1c.zip:   0%|          | 0.00/72.9k [00:00<?, ?B/s]fb68d9f40144a9088ffa2cc234e1d1c.zip: 100%|██████████| 72.9k/72.9k [00:00<00:00, 84.2kB/s]                                                                                         2026-03-17 23:06:42,197 INFO [2025-12-11T00:00:00] Please note that a dedicated catalogue entry for this dataset, post-processed and stored in Analysis Ready Cloud Optimized (ARCO) format (Zarr), is available for optimised time-series retrievals (i.e. for retrieving data from selected variables for a single point over an extended period of time in an efficient way). You can discover it [here](https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land-timeseries?tab=overview)
+2026-03-17 23:06:42,197 INFO Request ID is 56889a9b-606d-4a5a-9de1-840a2d28ee39
+2026-03-17 23:06:42,365 INFO status has been updated to accepted
+Recovering from HTTP error [500 Internal Server Error], attempt 1 of 500
+Retrying in 120 seconds
+2026-03-18 03:10:58,877 INFO status has been updated to successful
+57bac8cc281d84d2fbfc2e9abfc94f1e.zip:   0%|          | 0.00/74.6k [00:00<?, ?B/s]57bac8cc281d84d2fbfc2e9abfc94f1e.zip: 100%|██████████| 74.6k/74.6k [00:00<00:00, 91.0kB/s]                                                                                          2026-03-18 03:11:01,157 INFO [2025-12-11T00:00:00] Please note that a dedicated catalogue entry for this dataset, post-processed and stored in Analysis Ready Cloud Optimized (ARCO) format (Zarr), is available for optimised time-series retrievals (i.e. for retrieving data from selected variables for a single point over an extended period of time in an efficient way). You can discover it [here](https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land-timeseries?tab=overview)
+2026-03-18 03:11:01,157 INFO Request ID is e2ec3973-cb81-4bc7-b335-c6550c7d2a1f
+2026-03-18 03:11:01,322 INFO status has been updated to accepted

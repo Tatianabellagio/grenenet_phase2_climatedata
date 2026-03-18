@@ -1,0 +1,27 @@
+# packages in environment at /home/tbellagio/miniforge3/envs/climate_download:
+#
+# Name                    Version                   Build  Channel
+cdsapi                    0.7.6              pyhd8ed1ab_0    conda-forge
+python 3.9.19 | packaged by conda-forge | (main, Mar 20 2024, 12:50:21) 
+[GCC 12.3.0]
+cdsapi unknown
+2026-03-17 21:29:21,355 INFO [2025-12-11T00:00:00] Please note that a dedicated catalogue entry for this dataset, post-processed and stored in Analysis Ready Cloud Optimized (ARCO) format (Zarr), is available for optimised time-series retrievals (i.e. for retrieving data from selected variables for a single point over an extended period of time in an efficient way). You can discover it [here](https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land-timeseries?tab=overview)
+2026-03-17 21:29:21,355 INFO Request ID is 72274800-cd83-497a-a122-91e87890efba
+2026-03-17 21:29:21,523 INFO status has been updated to accepted
+2026-03-17 21:59:55,664 INFO status has been updated to running
+2026-03-17 22:01:56,251 INFO status has been updated to successful
+2e2f3b707002fcb3ff3d3620a369dd1c.zip:   0%|          | 0.00/74.6k [00:00<?, ?B/s]2e2f3b707002fcb3ff3d3620a369dd1c.zip: 100%|██████████| 74.6k/74.6k [00:00<00:00, 93.4kB/s]                                                                                          2026-03-17 22:01:58,604 INFO [2025-12-11T00:00:00] Please note that a dedicated catalogue entry for this dataset, post-processed and stored in Analysis Ready Cloud Optimized (ARCO) format (Zarr), is available for optimised time-series retrievals (i.e. for retrieving data from selected variables for a single point over an extended period of time in an efficient way). You can discover it [here](https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land-timeseries?tab=overview)
+2026-03-17 22:01:58,604 INFO Request ID is 7b2f4428-6c19-49f7-8b03-41cd695623ed
+2026-03-17 22:01:58,798 INFO status has been updated to accepted
+2026-03-18 00:00:58,488 INFO status has been updated to successful
+52988bd39e72d74ecb74356cc4e34817.zip:   0%|          | 0.00/72.9k [00:00<?, ?B/s]52988bd39e72d74ecb74356cc4e34817.zip: 100%|██████████| 72.9k/72.9k [00:00<00:00, 91.7kB/s]                                                                                          2026-03-18 00:01:01,011 INFO [2025-12-11T00:00:00] Please note that a dedicated catalogue entry for this dataset, post-processed and stored in Analysis Ready Cloud Optimized (ARCO) format (Zarr), is available for optimised time-series retrievals (i.e. for retrieving data from selected variables for a single point over an extended period of time in an efficient way). You can discover it [here](https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land-timeseries?tab=overview)
+2026-03-18 00:01:01,011 INFO Request ID is 9d5ee7be-4d6d-4318-a6f1-ff634bce638d
+2026-03-18 00:01:01,193 INFO status has been updated to accepted
+Recovering from HTTP error [500 Internal Server Error], attempt 1 of 500
+Retrying in 120 seconds
+2026-03-18 04:17:39,703 INFO status has been updated to successful
+e86c49f19d4428c6ca22e67aa46c71e5.zip:   0%|          | 0.00/74.6k [00:00<?, ?B/s]e86c49f19d4428c6ca22e67aa46c71e5.zip: 100%|██████████| 74.6k/74.6k [00:00<00:00, 89.3kB/s]                                                                                          2026-03-18 04:17:42,082 INFO [2025-12-11T00:00:00] Please note that a dedicated catalogue entry for this dataset, post-processed and stored in Analysis Ready Cloud Optimized (ARCO) format (Zarr), is available for optimised time-series retrievals (i.e. for retrieving data from selected variables for a single point over an extended period of time in an efficient way). You can discover it [here](https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land-timeseries?tab=overview)
+2026-03-18 04:17:42,082 INFO Request ID is 1434b32e-8371-42dd-a853-e136274751d4
+2026-03-18 04:17:42,273 INFO status has been updated to accepted
+Recovering from HTTP error [500 Internal Server Error], attempt 1 of 500
+Retrying in 120 seconds

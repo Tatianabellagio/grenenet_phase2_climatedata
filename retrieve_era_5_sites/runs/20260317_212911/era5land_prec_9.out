@@ -1,0 +1,31 @@
+# packages in environment at /home/tbellagio/miniforge3/envs/climate_download:
+#
+# Name                    Version                   Build  Channel
+cdsapi                    0.7.6              pyhd8ed1ab_0    conda-forge
+python 3.9.19 | packaged by conda-forge | (main, Mar 20 2024, 12:50:21) 
+[GCC 12.3.0]
+cdsapi unknown
+2026-03-17 21:29:21,031 INFO [2025-12-11T00:00:00] Please note that a dedicated catalogue entry for this dataset, post-processed and stored in Analysis Ready Cloud Optimized (ARCO) format (Zarr), is available for optimised time-series retrievals (i.e. for retrieving data from selected variables for a single point over an extended period of time in an efficient way). You can discover it [here](https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land-timeseries?tab=overview)
+2026-03-17 21:29:21,031 INFO Request ID is 248fb6c2-5b6e-4be3-b67a-6103e9a0b322
+2026-03-17 21:29:21,362 INFO status has been updated to accepted
+2026-03-17 21:43:45,408 INFO status has been updated to running
+2026-03-17 21:45:46,016 INFO status has been updated to successful
+ac3ffb1882d30c6c408224f4eca94fc9.zip:   0%|          | 0.00/74.6k [00:00<?, ?B/s]ac3ffb1882d30c6c408224f4eca94fc9.zip: 100%|██████████| 74.6k/74.6k [00:00<00:00, 91.1kB/s]                                                                                          2026-03-17 21:45:48,215 INFO [2025-12-11T00:00:00] Please note that a dedicated catalogue entry for this dataset, post-processed and stored in Analysis Ready Cloud Optimized (ARCO) format (Zarr), is available for optimised time-series retrievals (i.e. for retrieving data from selected variables for a single point over an extended period of time in an efficient way). You can discover it [here](https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land-timeseries?tab=overview)
+2026-03-17 21:45:48,215 INFO Request ID is 420fb5dd-fab9-4377-98eb-c98f77aa49c2
+2026-03-17 21:45:48,402 INFO status has been updated to accepted
+2026-03-17 23:02:37,895 INFO status has been updated to running
+2026-03-17 23:04:38,524 INFO status has been updated to successful
+95cf74550518211d1cc2b1acfcb38ec4.zip:   0%|          | 0.00/72.9k [00:00<?, ?B/s]95cf74550518211d1cc2b1acfcb38ec4.zip: 100%|██████████| 72.9k/72.9k [00:00<00:00, 90.6kB/s]                                                                                          2026-03-17 23:04:40,871 INFO [2025-12-11T00:00:00] Please note that a dedicated catalogue entry for this dataset, post-processed and stored in Analysis Ready Cloud Optimized (ARCO) format (Zarr), is available for optimised time-series retrievals (i.e. for retrieving data from selected variables for a single point over an extended period of time in an efficient way). You can discover it [here](https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land-timeseries?tab=overview)
+2026-03-17 23:04:40,871 INFO Request ID is f8568927-df8c-4902-b78e-46d4666a6655
+2026-03-17 23:04:41,045 INFO status has been updated to accepted
+2026-03-18 03:00:28,840 INFO status has been updated to running
+2026-03-18 03:02:29,465 INFO status has been updated to successful
+3dcfa86728938b69fae8cac6b4e20fc9.zip:   0%|          | 0.00/74.6k [00:00<?, ?B/s]3dcfa86728938b69fae8cac6b4e20fc9.zip: 100%|██████████| 74.6k/74.6k [00:00<00:00, 89.8kB/s]                                                                                          2026-03-18 03:02:31,813 INFO [2025-12-11T00:00:00] Please note that a dedicated catalogue entry for this dataset, post-processed and stored in Analysis Ready Cloud Optimized (ARCO) format (Zarr), is available for optimised time-series retrievals (i.e. for retrieving data from selected variables for a single point over an extended period of time in an efficient way). You can discover it [here](https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land-timeseries?tab=overview)
+2026-03-18 03:02:31,813 INFO Request ID is afae1890-c1e2-4529-b928-1263c2af2c59
+2026-03-18 03:02:31,986 INFO status has been updated to accepted
+Recovering from connection error [('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))], attempt 1 of 500
+Retrying in 120 seconds
+Recovering from connection error [('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))], attempt 1 of 500
+Retrying in 120 seconds
+Recovering from connection error [HTTPSConnectionPool(host='cds.climate.copernicus.eu', port=443): Max retries exceeded with url: /api/retrieve/v1/jobs/afae1890-c1e2-4529-b928-1263c2af2c59?log=True&request=True (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x1522aa80bd30>, 'Connection to cds.climate.copernicus.eu timed out. (connect timeout=60)'))], attempt 1 of 500
+Retrying in 120 seconds
