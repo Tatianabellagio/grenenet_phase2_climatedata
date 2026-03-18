@@ -41,7 +41,9 @@ def main(start_index, end_index, years, months, days, times):
 if __name__ == '__main__':
     start_index = int(sys.argv[1])
     end_index = int(sys.argv[2])
-    years = [2022]
+    # Years are passed as additional positional args by submit_jobs.py.
+    # To run manually: python retrieve_and_process_data_sites_temp_2api_era5land.py 0 0 2022 2023
+    years = [int(y) for y in sys.argv[3:]] if len(sys.argv) > 3 else [2022]
     months = ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12']
     days = [str(i).zfill(2) for i in range(1, 32)]
     times = [f'{str(i).zfill(2)}:00' for i in range(24)]

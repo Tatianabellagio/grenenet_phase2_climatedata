@@ -77,8 +77,9 @@ def _sbatch_header(job_name: str, out_file: Path) -> str:
     )
 
 
-def _sbatch_body(script: Path, start: int, end: int, conda_env_path: str) -> str:
+def _sbatch_body(script: Path, start: int, end: int, years: list[int], conda_env_path: str) -> str:
     # NOTE: cdsapi must be available *inside* this conda env.
+    years_str = " ".join(str(y) for y in years)
     return "\n".join(
         [
             'export PYTHONPATH="${PYTHONPATH:-}"',
@@ -97,7 +98,7 @@ def _sbatch_body(script: Path, start: int, end: int, conda_env_path: str) -> str
             "python -c \"import cdsapi, sys; print('python', sys.version); print('cdsapi', getattr(cdsapi, '__version__', 'unknown'))\"",
             "",
             f"cd {HERE}",
-            f"python {script} {start} {end}",
+            f"python {script} {start} {end} {years_str}",
             "",
         ]
     )
@@ -110,6 +111,7 @@ def submit_batches(
     dataset_tag: Literal["prec", "temp"],
     total_sites: int,
     batch_size: int,
+    years: list[int],
     conda_env_path: str,
 ) -> None:
     for start in range(0, total_sites, batch_size):
@@ -119,7 +121,7 @@ def submit_batches(
         sbatch_file = run_dir / f"sbatch_{job_name}.sh"
 
         sbatch_contents = _sbatch_header(job_name, out_file) + _sbatch_body(
-            script=script, start=start, end=end, conda_env_path=conda_env_path
+            script=script, start=start, end=end, years=years, conda_env_path=conda_env_path
         )
         sbatch_file.write_text(sbatch_contents)
 
@@ -130,7 +132,7 @@ def submit_batches(
 def main() -> None:
     # ---- User-editable settings ----
     batch_size = 1
-    years = [2022]  # scripts currently hard-code this internally; kept here for manifest only
+    years = [2022]          # years to download; passed to the retrieve scripts
     conda_env_path = "/home/tbellagio/miniforge3/envs/climate_download"
 
     submit_prec = True
@@ -179,6 +181,7 @@ def main() -> None:
             dataset_tag="prec",
             total_sites=len(sites),
             batch_size=batch_size,
+            years=years,
             conda_env_path=conda_env_path,
         )
 
@@ -189,6 +192,7 @@ def main() -> None:
             dataset_tag="temp",
             total_sites=len(sites),
             batch_size=batch_size,
+            years=years,
             conda_env_path=conda_env_path,
         )
 
