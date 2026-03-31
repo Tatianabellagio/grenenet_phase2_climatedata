@@ -1,0 +1,43 @@
+also installing the dependencies ‘raster’, ‘terra’
+
+trying URL 'https://rspatial.r-universe.dev/src/contrib/sha256-41182d1d5882010111c78497c64ffe361651f64ad66cb8d7b31b868a43e8eda7'
+Content type 'application/gzip' length 1303002 bytes (1.2 MB)
+==================================================
+downloaded 1.2 MB
+
+trying URL 'https://rspatial.r-universe.dev/src/contrib/sha256-d7001b74684e9089a42ab554152ed3666bf10cd69d354010a4f9ac819ffe48c6'
+Content type 'application/gzip' length 2228504 bytes (2.1 MB)
+==================================================
+downloaded 2.1 MB
+
+trying URL 'https://rspatial.r-universe.dev/src/contrib/sha256-25c983148550dee1ffb7202b25b1488aa192505851cc12e9b7031fe1df7d4685'
+Content type 'application/gzip' length 1453021 bytes (1.4 MB)
+==================================================
+downloaded 1.4 MB
+
+* installing *source* package ‘terra’ ...
+** using staged installation
+configure: error: GDALAllRegister not found in libgdal. 
+*** Installing this package from source requires the prior
+*** installation of external software, see for details
+*** https://r-spatial.github.io/sf/#installing
+ERROR: configuration failed for package ‘terra’
+* removing ‘/home/tbellagio/miniforge3/envs/r_forclimate/lib/R/library/terra’
+ERROR: dependency ‘terra’ is not available for package ‘raster’
+* removing ‘/home/tbellagio/miniforge3/envs/r_forclimate/lib/R/library/raster’
+ERROR: dependencies ‘raster’, ‘terra’ are not available for package ‘dismo’
+* removing ‘/home/tbellagio/miniforge3/envs/r_forclimate/lib/R/library/dismo’
+
+The downloaded source packages are in
+	‘/tmp/RtmpjNzbrT/downloaded_packages’
+Updating HTML index of packages in '.Library'
+Making 'packages.html' ... done
+Warning messages:
+1: In install.packages("dismo", repos = "https://rspatial.r-universe.dev") :
+  installation of package ‘terra’ had non-zero exit status
+2: In install.packages("dismo", repos = "https://rspatial.r-universe.dev") :
+  installation of package ‘raster’ had non-zero exit status
+3: In install.packages("dismo", repos = "https://rspatial.r-universe.dev") :
+  installation of package ‘dismo’ had non-zero exit status
+Error in library(dismo) : there is no package called ‘dismo’
+Execution halted

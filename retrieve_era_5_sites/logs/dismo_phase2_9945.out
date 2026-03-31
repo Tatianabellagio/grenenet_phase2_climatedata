@@ -1,0 +1,7 @@
+YEAR=2021
+Using Rscript: /home/tbellagio/miniforge3/envs/r-environment/bin/Rscript
+Rscript (R) version 4.3.3 (2024-02-29)
+Working directory: /home/tbellagio/scratch/climate_grenet/phase2/retrieve_era_5_sites/postproc_outputs/climate_agg_files_phase2
+-rw-r--r-- 1 tbellagio root 1254 Mar 31 16:01 climate_max_temp_sites_year_2021.csv
+-rw-r--r-- 1 tbellagio root 1306 Mar 31 16:01 climate_min_temp_sites_year_2021.csv
+-rw-r--r-- 1 tbellagio root 1232 Mar 31 16:01 climate_prec_sites_year_2021.csv

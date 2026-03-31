@@ -1,6 +1,6 @@
 # phase2 — ERA5-Land climate data pipeline for GRENE-net sites
 
-Downloads hourly ERA5-Land reanalysis data for experimental field sites, aggregates it to monthly summaries, and prepares the input files for bioclimatic variable calculation (BIO1–BIO19) using the `dismo` R package.
+Downloads hourly ERA5-Land reanalysis data for experimental field sites, aggregates it to monthly summaries, and prepares inputs for bioclimatic variables (BIO1–BIO19) with the R package `dismo`.
 
 ---
 
@@ -9,24 +9,26 @@ Downloads hourly ERA5-Land reanalysis data for experimental field sites, aggrega
 ```
 phase2/
 ├── retrieve_era_5_sites/
-│   ├── sites_coor_phase2.csv                          # site coordinates (input)
-│   ├── submit_jobs.py                                 # SLURM job orchestrator
-│   ├── retrieve_and_process_data_sites_prec_1api_era5land.py   # CDS download: precipitation
-│   ├── retrieve_and_process_data_sites_temp_2api_era5land.py   # CDS download: temperature
-│   ├── run_dismo_bioclim_calc_sites.R                 # R script: compute BIO1–BIO19
-│   ├── data_raw_nc/                                   # raw NetCDF files (one per site × year × month × variable)
-│   │   └── {year}/
-│   │       └── era5_site_{site}_{year}_{month}_{prec|temp}.nc
-│   └── postproc_outputs/                              # tidy monthly summaries written by the notebook
-│       ├── phase2_sites_monthly_prec_era5land.csv
-│       ├── phase2_sites_monthly_temp_era5land.csv
+│   ├── sites_coor_phase2.csv                          # site coordinates (10 sites)
+│   ├── submit_jobs.py                                 # SLURM: batch CDS downloads (prec + temp)
+│   ├── retrieve_and_process_data_sites_prec_1api_era5land.py
+│   ├── retrieve_and_process_data_sites_temp_2api_era5land.py
+│   ├── run_dismo_bioclim_calc_sites.R                 # R: BIO1–BIO19 (year as CLI arg)
+│   ├── run_dismo_phase2.sbatch                        # SLURM template for the R step
+│   ├── era5_land_phase2.ipynb                         # optional run log / notes
+│   ├── data_raw_nc/
+│   │   ├── {year}/
+│   │   │   └── era5_site_{site}_{year}_{month}_{prec|temp}.nc
+│   │   └── unpacked/                                  # inner NetCDF when CDS ships ZIP as .nc
+│   └── postproc_outputs/
+│       ├── phase2_sites_monthly_*_era5land.csv
 │       ├── phase2_sites_monthly_climate_era5land.csv
 │       └── climate_agg_files_phase2/
-│           ├── climate_prec_sites_year_{year}.csv     # pivot: site × month, precipitation (mm)
-│           ├── climate_max_temp_sites_year_{year}.csv # pivot: site × month, max temperature (°C)
-│           ├── climate_min_temp_sites_year_{year}.csv # pivot: site × month, min temperature (°C)
-│           └── bio_clim_vars_sites_new{year}.csv      # BIO1–BIO19 per site (written by R)
-└── postproc_sites_phase2.ipynb                        # post-processing notebook
+│           ├── climate_prec_sites_year_{year}.csv
+│           ├── climate_max_temp_sites_year_{year}.csv
+│           ├── climate_min_temp_sites_year_{year}.csv
+│           └── bio_clim_vars_sites_new{year}.csv      # from R (dismo)
+└── postproc_sites_phase2.ipynb                        # post-processing + QA checks
 ```
 
 ---
@@ -37,165 +39,148 @@ phase2/
 sites_coor_phase2.csv
         │
         ▼
- [Step 1] submit_jobs.py
-   Reads site coordinates, generates one SLURM sbatch script
-   per site × variable, and submits them.
+ [1] submit_jobs.py (cluster login node)
+        │  Writes runs/<run_id>/manifest.json; submits SLURM jobs in site *batches*
+        ▼
+ [2] retrieve_*_era5land.py
+        │  CDS API — ERA5-Land (~9 km), month-by-month requests
+        │  → data_raw_nc/{year}/era5_site_*_{prec|temp}.nc
         │
-        ├── [Step 2a] retrieve_..._prec_1api_era5land.py
-        │     CDS API (ERA5-Land, 9 km grid)
-        │     Downloads total_precipitation for each site, year, month
-        │     → data_raw_nc/{year}/era5_site_{site}_{year}_{month}_prec.nc
+        ▼
+ [3] postproc_sites_phase2.ipynb
+        │  Monthly summaries; ZIP-as-.nc → unpack to data_raw_nc/unpacked/
+        │  → postproc_outputs/ and climate_agg_files_phase2/ (three pivot CSVs per year)
         │
-        └── [Step 2b] retrieve_..._temp_2api_era5land.py
-              CDS API (ERA5-Land, 9 km grid)
-              Downloads 2m_temperature for each site, year, month
-              → data_raw_nc/{year}/era5_site_{site}_{year}_{month}_temp.nc
-                                          │
-                                          ▼
-                          [Step 3] postproc_sites_phase2.ipynb
-                            Reads raw NC files, computes monthly summaries,
-                            writes pivot tables (site × month per year)
-                            → postproc_outputs/climate_agg_files_phase2/
-                                          │
-                                          ▼
-                          [Step 4] run_dismo_bioclim_calc_sites.R  (via sbatch)
-                            Reads the three pivot CSVs and computes BIO1–BIO19
-                            using the dismo::biovars() function
-                            → bio_clim_vars_sites_new{year}.csv
+        ▼
+ [4] run_dismo_bioclim_calc_sites.R (often via run_dismo_phase2.sbatch)
+        │  dismo::biovars() from the three pivot tables
+        │  → bio_clim_vars_sites_new{year}.csv (next to the pivot CSVs)
 ```
 
 ---
 
-## File types explained
+## File types
 
-### Raw NetCDF files — `data_raw_nc/{year}/era5_site_*.nc`
+### Raw files — `data_raw_nc/{year}/`
 
-One file per site × year × month × variable. These are the raw outputs from the Copernicus CDS API (ERA5-Land reanalysis, ~9 km grid). Each file contains hourly values for a small bounding box (±0.05°) around the site coordinates for a single calendar month.
+Hourly fields for a small bounding box (±0.05°) around each site, one file per site × year × month × variable.
 
-- `*_prec.nc` — total precipitation, units: metres per hour
-- `*_temp.nc` — 2 m temperature, units: Kelvin
+Copernicus may deliver a **ZIP** whose filename ends in `.nc`. The postproc notebook treats those as archives, extracts `data_0.nc` (or the first `*.nc` inside) into `data_raw_nc/unpacked/`, then opens with `xr.open_dataset(..., engine="netcdf4")`.
 
-These files are not modified after download. All further processing reads from them.
+### Pivot CSVs — `postproc_outputs/climate_agg_files_phase2/`
 
-### Monthly aggregate CSVs — `postproc_outputs/climate_agg_files_phase2/`
+Three tables per year (rows = sites, columns = months 1–12). These are the **direct inputs** to `run_dismo_bioclim_calc_sites.R`.
 
-Produced by the notebook. Three pivot tables per year (rows = sites, columns = months 1–12):
-
-| File | Variable | Units |
-|---|---|---|
+| File | Content | Units |
+|------|---------|--------|
 | `climate_prec_sites_year_{year}.csv` | monthly total precipitation | mm |
-| `climate_max_temp_sites_year_{year}.csv` | monthly maximum temperature | °C |
-| `climate_min_temp_sites_year_{year}.csv` | monthly minimum temperature | °C |
+| `climate_max_temp_sites_year_{year}.csv` | monthly max 2 m temperature | °C |
+| `climate_min_temp_sites_year_{year}.csv` | monthly min 2 m temperature | °C |
 
-These are the direct inputs to the R bioclim script.
+### Bioclim output — `bio_clim_vars_sites_new{year}.csv`
 
-### Bioclimatic variable CSVs — `bio_clim_vars_sites_new{year}.csv`
-
-Produced by `run_dismo_bioclim_calc_sites.R` after the R sbatch job completes. Contains BIO1–BIO19 (WorldClim-style bioclimatic variables) for each site, derived from the monthly temperature and precipitation summaries using `dismo::biovars()`.
+BIO1–BIO19 per site (`site` column preserved), written by the R script in the working directory used at run time.
 
 ---
 
-## Step-by-step instructions
+## Prerequisites
 
-### Prerequisites
+- **CDS:** valid `~/.cdsapirc` with your API credentials (format per [Copernicus CDS](https://cds.climate.copernicus.eu/how-to-api)).
+- **Python:** conda env (e.g. `climate_download`) with `cdsapi`, `pandas`, `xarray`, `netcdf4`.
+- **Cluster jobs:** `submit_jobs.py` uses a conda env path you set inside the script (activate `climate_download` or equivalent).
+- **R step:** conda env with R, `dismo`, and `reshape2` (e.g. `r-environment` as in `run_dismo_phase2.sbatch`).
 
-- A `~/.cdsapirc` file with your Copernicus CDS credentials:
-  ```
-  url: https://cds.climate.copernicus.eu/api/v2
-  key: <your-uid>:<your-api-key>
-  ```
-- Conda environment `climate_download` with `cdsapi`, `xarray`, `pandas` installed (see `climate_grenenet.yml` in the parent directory).
-- R with the `dismo` and `reshape2` packages installed for the bioclim step.
+---
 
-### Step 1: Prepare site coordinates
+## Step 1 — Site list
 
-Edit `retrieve_era_5_sites/sites_coor_phase2.csv` to contain your sites. Required columns: `site`, `latitude`, `longitude`.
+Edit `retrieve_era_5_sites/sites_coor_phase2.csv`: columns `site`, `latitude`, `longitude`.
 
-### Step 2: Download ERA5-Land data
+---
 
-**Change the target year(s)** by editing the `years` list near the top of `submit_jobs.py`:
+## Step 2 — Download ERA5-Land (SLURM)
 
-```python
-# ---- User-editable settings ----
-years = [2022]   # ← change this
-```
+Edit **`submit_jobs.py`** (user block near `main()`):
 
-Then submit from the cluster:
+- `years = [2022]` — target calendar years  
+- `batch_size` — sites per job (e.g. `1` or `3`)  
+- `conda_env_path` — path to the Python env that has `cdsapi` on **your** cluster  
+
+Then on the **login node**:
 
 ```bash
 cd retrieve_era_5_sites/
 python submit_jobs.py
 ```
 
-This creates a timestamped `runs/<run_id>/` directory, writes a `manifest.json` recording what was submitted, and submits one SLURM job per site for each variable (precipitation and temperature). Each job downloads all requested years for that site, one month at a time.
+This creates `runs/<timestamp>/`, writes `manifest.json`, and submits jobs for precipitation and temperature (toggle `submit_prec` / `submit_temp` if needed).
 
-To submit only one variable, set `submit_prec = False` or `submit_temp = False` in `submit_jobs.py`.
-
-**Manual run (single site, no SLURM):**
+**Manual run (no SLURM),** from `retrieve_era_5_sites/` with `sites.csv` present:
 
 ```bash
-# site index 0, years 2022 and 2023
-python retrieve_and_process_data_sites_prec_1api_era5land.py 0 0 2022 2023
-python retrieve_and_process_data_sites_temp_2api_era5land.py 0 0 2022 2023
+python retrieve_and_process_data_sites_prec_1api_era5land.py 0 2 2022
+python retrieve_and_process_data_sites_temp_2api_era5land.py 0 2 2022
 ```
 
-Downloaded files land in the current directory and should be moved to `data_raw_nc/{year}/`.
-
-### Step 3: Post-process NetCDF files
-
-Open `postproc_sites_phase2.ipynb` on the cluster (or any machine that can see `data_raw_nc/`).
-
-**Change the target year** at the top of the notebook in the configuration cell:
-
-```python
-YEAR  = 2022    # ← change this; controls which year folder is scanned
-YEARS = [2022]  # ← change this; controls which years get pivot tables written
-```
-
-Run all cells. The notebook will:
-
-1. Move any `.nc` files sitting in `retrieve_era_5_sites/` into `data_raw_nc/`
-2. Read all `era5_site_*.nc` files from `data_raw_nc/{YEAR}/`
-3. Convert units (K → °C for temperature; m → mm for precipitation) and compute monthly max/min temperature and monthly total precipitation per site
-4. Write tidy long-format CSVs to `postproc_outputs/`
-5. Write the three pivot tables (site × month) to `postproc_outputs/climate_agg_files_phase2/`
-
-### Step 4: Compute bioclimatic variables
-
-The bioclim calculation runs as a separate SLURM job so it can use R on the cluster. The R script reads the three pivot CSVs produced in Step 3 and calls `dismo::biovars()`.
-
-Submit one job per year:
-
-```bash
-cd postproc_outputs/climate_agg_files_phase2/
-Rscript --vanilla ../../retrieve_era_5_sites/run_dismo_bioclim_calc_sites.R 2022
-```
-
-Or via sbatch (adapt the template from `retrieve_era_5_sites/`):
-
-```bash
-#!/bin/bash
-#SBATCH --job-name=bioclim_2022
-#SBATCH --time=01:00:00
-#SBATCH --ntasks=1
-#SBATCH --mem=4G
-#SBATCH --output=bioclim_2022.out
-
-cd /path/to/phase2/postproc_outputs/climate_agg_files_phase2
-Rscript --vanilla /path/to/phase2/retrieve_era_5_sites/run_dismo_bioclim_calc_sites.R 2022
-```
-
-**Note:** the R script must be run from (or have access to) the directory that contains the three pivot CSVs, since it looks for files by name (`climate_prec_sites_year_{year}.csv`, etc.).
-
-Output: `bio_clim_vars_sites_new{year}.csv` in the same directory.
+Arguments: `start_index`, `end_index`, then year(s). Move outputs into `data_raw_nc/{year}/` as needed.
 
 ---
 
-## Changing the target year(s) — summary
+## Step 3 — Post-process (`postproc_sites_phase2.ipynb`)
 
-| File | Where to change |
-|---|---|
-| `submit_jobs.py` | `years = [2022]` in the `User-editable settings` block |
-| `retrieve_..._prec.py` / `retrieve_..._temp.py` | Passed automatically by `submit_jobs.py`; for manual runs, add year(s) as CLI args: `python script.py 0 0 2022` |
-| `postproc_sites_phase2.ipynb` | `YEAR` and `YEARS` in the **CONFIGURATION** cell at the top |
-| `run_dismo_bioclim_calc_sites.R` | Passed as a CLI argument: `Rscript ... run_dismo_bioclim_calc_sites.R 2022` |
+Set in the **configuration** cell:
+
+```python
+YEAR  = 2022   # folder scanned under data_raw_nc/
+YEARS = [2022] # years written to climate_agg_files_phase2/
+```
+
+Run the notebook (paths at the top should point at `retrieve_era_5_sites` on the machine that sees `data_raw_nc/`). It writes monthly tables and the three pivot CSVs under `postproc_outputs/climate_agg_files_phase2/`.
+
+Optional: the notebook includes a validation step for full site coverage and no missing months (see `sites_coor_phase2.csv`).
+
+---
+
+## Step 4 — Bioclim (dismo) on the cluster
+
+The R script expects the **three pivot CSVs** in the **current working directory** and takes the year as an argument:
+
+```bash
+Rscript run_dismo_bioclim_calc_sites.R 2022
+```
+
+**Recommended:** use the provided sbatch wrapper (edit paths inside the file for your account):
+
+1. **`AGG_DIR`** — must be the directory that contains `climate_prec_sites_year_<YEAR>.csv` (typically `.../postproc_outputs/climate_agg_files_phase2` on the cluster).
+2. **`conda activate r-environment`** — change if your R env has another name.
+3. Path to `run_dismo_bioclim_calc_sites.R` — must match where you cloned the repo.
+
+Submit **one job per year**:
+
+```bash
+cd retrieve_era_5_sites
+mkdir -p logs
+sbatch --export=YEAR=2022 run_dismo_phase2.sbatch
+sbatch --export=YEAR=2021 run_dismo_phase2.sbatch
+```
+
+Logs: `logs/dismo_phase2_<jobid>.out` / `.err`. Output CSV: `bio_clim_vars_sites_new<YEAR>.csv` in `AGG_DIR`.
+
+---
+
+## Where to change years
+
+| Location | What to set |
+|----------|-------------|
+| `submit_jobs.py` | `years = [...]` |
+| `postproc_sites_phase2.ipynb` | `YEAR`, `YEARS` |
+| `run_dismo_bioclim_calc_sites.R` | CLI argument: `Rscript ... <year>` |
+| `run_dismo_phase2.sbatch` | `sbatch --export=YEAR=<year> ...` |
+
+---
+
+## Troubleshooting (short)
+
+- **CDS / API errors:** use a recent `cdsapi`; keep requests month-by-month if you hit size limits.
+- **`NetCDF: Unknown file format` on a `.nc`:** file may be a ZIP; the notebook unpacks it. If a month is still missing, delete that month’s file and any matching file under `unpacked/`, then re-download and re-run postproc.
+- **`sbatch` / R not found:** activate conda in the batch script (`source .../conda.sh`, `export PATH="$CONDA_PREFIX/bin:$PATH"`) as in `run_dismo_phase2.sbatch`.

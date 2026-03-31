@@ -1,0 +1,41 @@
+Rscript:
+/home/tbellagio/miniforge3/envs/r_forclimate/bin/Rscript
+Rscript (R) version 4.3.3 (2024-02-29)
+Working directory: /home/tbellagio/scratch/climate_grenet/phase2/retrieve_era_5_sites/postproc_outputs/climate_agg_files_phase2
+-rw-r--r-- 1 tbellagio root 1225 Mar 31 15:04 climate_max_temp_sites_year_2022.csv
+-rw-r--r-- 1 tbellagio root 1280 Mar 31 15:04 climate_min_temp_sites_year_2022.csv
+-rw-r--r-- 1 tbellagio root 1198 Mar 31 15:04 climate_prec_sites_year_2022.csv
+configure: CC: x86_64-conda-linux-gnu-cc
+configure: CXX: x86_64-conda-linux-gnu-c++ -std=gnu++17
+checking for gdal-config... /home/tbellagio/miniforge3/envs/r_forclimate/bin/gdal-config
+checking gdal-config usability... yes
+configure: GDAL: 3.8.5
+checking GDAL version >= 2.0.1... yes
+checking for gcc... x86_64-conda-linux-gnu-cc
+checking whether the C compiler works... yes
+checking for C compiler default output file name... a.out
+checking for suffix of executables... 
+checking whether we are cross compiling... no
+checking for suffix of object files... o
+checking whether the compiler supports GNU C... yes
+checking whether x86_64-conda-linux-gnu-cc accepts -g... yes
+checking for x86_64-conda-linux-gnu-cc option to enable C11 features... none needed
+checking for stdio.h... yes
+checking for stdlib.h... yes
+checking for string.h... yes
+checking for inttypes.h... yes
+checking for stdint.h... yes
+checking for strings.h... yes
+checking for sys/stat.h... yes
+checking for sys/types.h... yes
+checking for unistd.h... yes
+checking for gdal.h... yes
+checking GDAL: linking with --libs only... no
+checking GDAL: linking with --libs and --dep-libs... no
+/home/tbellagio/miniforge3/envs/r_forclimate/bin/../lib/gcc/x86_64-conda-linux-gnu/13.2.0/../../../../x86_64-conda-linux-gnu/bin/ld: /home/tbellagio/miniforge3/envs/r_forclimate/lib/libgdal.so: undefined reference to `posix_spawnp@GLIBC_2.15'
+/home/tbellagio/miniforge3/envs/r_forclimate/bin/../lib/gcc/x86_64-conda-linux-gnu/13.2.0/../../../../x86_64-conda-linux-gnu/bin/ld: /home/tbellagio/miniforge3/envs/r_forclimate/lib/libgdal.so: undefined reference to `memcpy@GLIBC_2.14'
+collect2: error: ld returned 1 exit status
+/home/tbellagio/miniforge3/envs/r_forclimate/bin/../lib/gcc/x86_64-conda-linux-gnu/13.2.0/../../../../x86_64-conda-linux-gnu/bin/ld: /home/tbellagio/miniforge3/envs/r_forclimate/lib/libgdal.so: undefined reference to `posix_spawnp@GLIBC_2.15'
+/home/tbellagio/miniforge3/envs/r_forclimate/bin/../lib/gcc/x86_64-conda-linux-gnu/13.2.0/../../../../x86_64-conda-linux-gnu/bin/ld: /home/tbellagio/miniforge3/envs/r_forclimate/lib/libgdal.so: undefined reference to `memcpy@GLIBC_2.14'
+collect2: error: ld returned 1 exit status
+configure: Install failure: compilation and/or linkage problems.
